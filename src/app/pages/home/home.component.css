@@ -1,0 +1,218 @@
+.app-container {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  background-color: #f3f4f6;
+}
+
+/* Sidebar corregido: sin espacio extra abajo, menú arriba */
+.sidebar {
+  width: 280px;
+  background-color: #1e293b;
+  color: #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;   /* ← antes era space-between, ahora arriba */
+  box-shadow: 2px 0 12px rgba(0, 0, 0, 0.08);
+  z-index: 10;
+  height: 100vh;                /* asegura altura completa */
+  overflow-y: auto;             /* permite scroll interno si el menú es muy largo */
+}
+
+.logo {
+  padding: 1.8rem 1.5rem;
+  text-align: center;
+  border-bottom: 1px solid #334155;
+  flex-shrink: 0;               /* evita que el logo se encoja */
+}
+
+.nav-menu {
+  flex: 1;                      /* ocupa el espacio restante (opcional) */
+  margin-top: 0.5rem;
+}
+
+.logo h2 {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: white;
+}
+
+.nav-menu ul {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0 0;
+}
+
+.nav-menu li {
+  margin: 0.2rem 0;
+}
+
+.nav-menu a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0.7rem 1.8rem;
+  color: #cbd5e1;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.nav-menu a:hover {
+  background-color: #334155;
+  color: white;
+}
+
+.nav-menu li.active a {
+  background-color: #0f3b6e;
+  color: white;
+  border-left: 4px solid #3b82f6;
+}
+
+.icon {
+  font-size: 1.2rem;
+  width: 28px;
+  text-align: center;
+}
+
+/* Área principal (derecha) con toolbar */
+.main-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Toolbar superior */
+.toolbar {
+  background-color: white;
+  padding: 0.8rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  border-bottom: 1px solid #e2e8f0;
+  z-index: 5;
+}
+
+.toolbar-title h1 {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #1e293b;
+  margin: 0;
+}
+
+.toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.notifications-btn {
+  background: none;
+  border: none;
+  position: relative;
+  font-size: 1.4rem;
+  cursor: pointer;
+  padding: 0.2rem;
+  border-radius: 50%;
+  transition: background 0.2s;
+}
+
+.notifications-btn:hover {
+  background-color: #f1f5f9;
+}
+
+.badge {
+  position: absolute;
+  top: -6px;
+  right: -8px;
+  background-color: #ef4444;
+  color: white;
+  font-size: 0.7rem;
+  font-weight: bold;
+  padding: 0.1rem 0.4rem;
+  border-radius: 20px;
+}
+
+/* Menú de usuario */
+.user-menu {
+  position: relative;
+  cursor: pointer;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background-color: #f8fafc;
+  padding: 0.4rem 0.8rem;
+  border-radius: 40px;
+  transition: background 0.2s;
+}
+
+.user-info:hover {
+  background-color: #eef2ff;
+}
+
+.user-avatar {
+  font-size: 1.2rem;
+}
+
+.user-details {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.user-name {
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: #1e293b;
+}
+
+.user-role {
+  font-size: 0.7rem;
+  color: #64748b;
+}
+
+.dropdown-arrow {
+  font-size: 0.7rem;
+  color: #64748b;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin-top: 0.5rem;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+  min-width: 160px;
+  z-index: 20;
+  overflow: hidden;
+}
+
+.dropdown-menu a {
+  display: block;
+  padding: 0.6rem 1rem;
+  color: #1e293b;
+  text-decoration: none;
+  font-size: 0.85rem;
+  transition: background 0.2s;
+}
+
+.dropdown-menu a:hover {
+  background-color: #f1f5f9;
+}
+
+.main-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 2rem;
+  background-color: #f3f4f6;
+}

@@ -1,0 +1,301 @@
+.load-audio-page {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.page-header {
+  margin-bottom: 1.5rem;
+}
+
+.page-header h1 {
+  font-size: 1.8rem;
+  color: #1e293b;
+}
+
+.subtitle {
+  color: #475569;
+}
+
+/* Filas de dos columnas */
+.row-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.row-single {
+  margin-bottom: 1.5rem;
+}
+
+.card {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  overflow: hidden;
+}
+
+.card-header {
+  background-color: #f8fafc;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.card-header h2 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #0f3b6e;
+  margin: 0;
+  border-left: 4px solid #0f3b6e;
+  padding-left: 12px;
+}
+
+.card-body {
+  padding: 1.5rem;
+}
+
+/* Grid para info de venta */
+.sale-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.8rem 1.2rem;
+}
+
+.sale-info-grid div {
+  border-bottom: 1px dashed #e2e8f0;
+  padding-bottom: 0.25rem;
+}
+
+/* Metadatos */
+.metadata-card .form-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.8rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.metadata-card label {
+  font-weight: 600;
+  color: #334155;
+}
+
+.readonly-value {
+  color: #1e293b;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.status-pending {
+  background-color: #fef9c3;
+  color: #854d0e;
+}
+
+.status-loaded {
+  background-color: #d1fae5;
+  color: #065f46;
+}
+
+/* Dropzone y carga */
+.dropzone {
+  border: 2px dashed #94a3b8;
+  border-radius: 12px;
+  background-color: #fefce8;
+  padding: 1.5rem;
+  text-align: center;
+  cursor: pointer;
+}
+
+.dropzone-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.dropzone-icon {
+  font-size: 2.5rem;
+}
+
+#fileInput {
+  display: none;
+}
+
+.file-input-label {
+  background-color: #0f3b6e;
+  color: white;
+  padding: 0.4rem 1rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.file-info {
+  margin-top: 1rem;
+  background: #f1f5f9;
+  padding: 0.75rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+}
+
+.instructions {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e2e8f0;
+}
+
+.instructions ol {
+  margin: 0.5rem 0 0 1.2rem;
+  padding: 0;
+}
+
+.action-buttons {
+  text-align: center;
+}
+
+.btn-primary {
+  background-color: #0f3b6e;
+  color: white;
+  border: none;
+  padding: 0.75rem 2rem;
+  border-radius: 40px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-primary:disabled {
+  background-color: #cbd5e1;
+  cursor: not-allowed;
+}
+.sale-info-card ul {
+  margin: 0.25rem 0 0.5rem 1.2rem;
+  padding: 0;
+}
+
+.sale-info-card li {
+  margin-bottom: 0.2rem;
+}
+
+/* Información de la Venta - layout ordenado */
+.sale-info-card .card-body {
+  padding: 1.5rem;
+}
+
+/* Grid de dos columnas para datos generales */
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem 1.5rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #eef2f6;
+}
+
+.info-item {
+  font-size: 0.85rem;
+  color: #1e293b;
+  word-break: break-word;
+}
+
+/* Secciones de detalles (Plan, beneficios, servicios) */
+.details-section {
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid #eef2f6;
+}
+
+.section-title {
+  font-weight: 600;
+  color: #0f3b6e;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.plan-name {
+  font-weight: 600;
+  font-size: 1rem;
+  color: #0f3b6e;
+  margin-bottom: 0.25rem;
+}
+
+.plan-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.feature-chip {
+  background-color: #eef2ff;
+  color: #1e40af;
+  padding: 0.2rem 0.6rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.benefits-list {
+  margin: 0;
+  padding-left: 0;
+  list-style: none;
+}
+
+.benefits-list li {
+  margin-bottom: 0.3rem;
+  font-size: 0.85rem;
+  color: #334155;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.bullet {
+  font-size: 0.8rem;
+}
+
+.services-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.service-badge {
+  background-color: #e0f2fe;
+  color: #0369a1;
+  padding: 0.25rem 0.75rem;
+  border-radius: 30px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* Precio destacado */
+.price-section {
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+  text-align: right;
+  border-top: 2px solid #e2e8f0;
+}
+
+.price-label {
+  font-weight: 600;
+  color: #334155;
+  margin-right: 0.5rem;
+}
+
+.price-value {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #0f3b6e;
+}

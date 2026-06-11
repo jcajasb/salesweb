@@ -1,0 +1,131 @@
+<div class="load-audio-page">
+  <div class="page-header">
+    <h1>Carga de audio comercial</h1>
+    <p class="subtitle">Complete la información y cargue el audio de la venta seleccionada.</p>
+  </div>
+
+  <!-- Fila superior: Card Info Venta (izquierda) y Card Metadatos (derecha) -->
+  <div class="row-cards">
+    <!-- Card 1: Información de la Venta (solo lectura) -->
+    <!-- Card 1: Información de la Venta (ordenada) -->
+<div class="card sale-info-card">
+  <div class="card-header">
+    <h2>Información de la Venta</h2>
+  </div>
+  <div class="card-body">
+    <!-- Datos generales en grid de dos columnas -->
+    <div class="info-grid">
+      <div class="info-item"><strong>ID de venta:</strong> {{ sale?.id }}</div>
+      <div class="info-item"><strong>Documento del cliente:</strong> {{ sale?.documentId }}</div>
+      <div class="info-item"><strong>Nombre del cliente:</strong> {{ sale?.customerName }}</div>
+      <div class="info-item"><strong>Código de servicio:</strong> {{ sale?.serviceCode }}</div>
+      <div class="info-item"><strong>Fecha de venta:</strong> {{ sale?.saleDate | date:'dd/MM/yyyy HH:mm' }}</div>
+      <div class="info-item"><strong>Tipo de servicio:</strong> {{ sale?.serviceType }}</div>
+      <div class="info-item"><strong>Asesor:</strong> {{ sale?.advisor }}</div>
+      <div class="info-item"><strong>Comentarios:</strong> {{ sale?.comments }}</div>
+    </div>
+
+    <!-- Plan Comercial -->
+    <div class="details-section">
+      <div class="section-title">📋 Plan Comercial</div>
+      <div class="plan-name">{{ sale?.commercialPlanDetails?.name }}</div>
+      <div class="plan-features" *ngIf="sale?.commercialPlanDetails?.speed || sale?.commercialPlanDetails?.data">
+        <span *ngIf="sale?.commercialPlanDetails?.speed" class="feature-chip">⚡ {{ sale?.commercialPlanDetails?.speed }}</span>
+        <span *ngIf="sale?.commercialPlanDetails?.data" class="feature-chip">📱 {{ sale?.commercialPlanDetails?.data }}</span>
+      </div>
+    </div>
+
+    <!-- Beneficios incluidos -->
+    <div class="details-section">
+      <div class="section-title">🎁 Beneficios incluidos</div>
+      <ul class="benefits-list">
+        <li *ngFor="let benefit of sale?.commercialPlanDetails?.benefits">
+          <span class="bullet">✔️</span> {{ benefit }}
+        </li>
+      </ul>
+    </div>
+
+    <!-- Servicios adicionales incluidos -->
+    <div class="details-section" *ngIf="sale?.commercialPlanDetails?.includedServices?.length">
+      <div class="section-title">📺 Servicios adicionales incluidos</div>
+      <div class="services-badges">
+        <span class="service-badge" *ngFor="let service of sale?.commercialPlanDetails?.includedServices">
+          {{ service }}
+        </span>
+      </div>
+    </div>
+
+    <!-- Renta mensual destacada -->
+    <div class="price-section">
+      <span class="price-label">Renta mensual:</span>
+      <span class="price-value">S/ {{ sale?.commercialPlanDetails?.monthlyFee }}</span>
+    </div>
+  </div>
+</div>
+
+    <!-- Card 2: Metadatos del Audio -->
+    <div class="card metadata-card">
+      <div class="card-header">
+        <h2>Metadatos del Audio</h2>
+      </div>
+      <div class="card-body">
+        <div class="form-row">
+          <label>Tipo de archivo:</label>
+          <span class="readonly-value">{{ audioFileType || '---' }}</span>
+        </div>
+        <div class="form-row">
+          <label>Peso del archivo:</label>
+          <span class="readonly-value">{{ audioFileSize || '---' }}</span>
+        </div>
+        <div class="form-row">
+          <label>Estado:</label>
+          <span class="status-badge" [class.status-pending]="audioStatus === 'Pendiente'"
+            [class.status-loaded]="audioStatus === 'Cargado'">
+            {{ audioStatus }}
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fila inferior: Card Carga de Archivo (centrado, ocupa todo el ancho) -->
+  <div class="row-single">
+    <div class="card upload-card">
+      <div class="card-header">
+        <h2>Carga de Archivo de Audio</h2>
+      </div>
+      <div class="card-body">
+        <div class="dropzone" (dragover)="onDragOver($event)" (drop)="onDrop($event)">
+          <div class="dropzone-content">
+            <span class="dropzone-icon">📂</span>
+            <p>Arrastra y suelta el archivo de audio aquí</p>
+            <small>Formatos permitidos: WAV, MP3, M4A | Tamaño máximo: 100 MB</small>
+            <input type="file" accept=".wav,.mp3,.m4a" (change)="onFileSelected($event)" id="fileInput">
+            <label for="fileInput" class="file-input-label">Seleccionar archivo</label>
+          </div>
+        </div>
+        <div *ngIf="audioFileName" class="file-info">
+          <p><strong>Archivo:</strong> {{ audioFileName }}</p>
+          <p><strong>Tamaño:</strong> {{ audioFileSize }}</p>
+          <p><strong>Estado del proceso:</strong> {{ uploadStatus }}</p>
+        </div>
+        <!-- Instrucciones adicionales -->
+        <div class="instructions">
+          <p><strong>¿Qué sucede después?</strong></p>
+          <ol>
+            <li>El audio será transcrito automáticamente.</li>
+            <li>Se extraerán las condiciones comerciales.</li>
+            <li>Se realizará el contraste y validación.</li>
+            <li>Obtendrá la clasificación final.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="action-buttons">
+    <button class="btn-primary" (click)="processAudio()" [disabled]="!selectedFile || audioStatus === 'Cargado'">
+      Procesar audio
+    </button>
+  </div>
+</div>

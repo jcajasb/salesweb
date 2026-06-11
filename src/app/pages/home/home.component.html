@@ -1,0 +1,82 @@
+<div class="app-container">
+  <!-- Sidebar lateral izquierdo -->
+  <aside class="sidebar">
+    <div class="logo">
+      <h2>AgenticBOT</h2>
+    </div>
+    <nav class="nav-menu">
+      <ul>
+        <li routerLinkActive="active" (click)="setActive('sales')">
+          <a routerLink="/sales">
+            <span class="icon">🛒</span> Venta de Servicios
+          </a>
+        </li>
+        <li routerLinkActive="active" (click)="setActive('audios')">
+          <a routerLink="/audios">
+            <span class="icon">🎵</span> Audios
+          </a>
+        </li>
+        <li routerLinkActive="active" (click)="setActive('transcriptions')">
+          <a routerLink="/transcriptions">
+            <span class="icon">📄</span> Transcripciones
+          </a>
+        </li>
+        <li routerLinkActive="active" (click)="setActive('analysis')">
+          <a routerLink="/analysis">
+            <span class="icon">🤖</span> Análisis
+          </a>
+        </li>
+        <li routerLinkActive="active" (click)="setActive('validations')">
+          <a routerLink="/validations">
+            <span class="icon">✅</span> Validaciones
+          </a>
+        </li>
+        <li routerLinkActive="active" (click)="setActive('reports')">
+          <a routerLink="/reports">
+            <span class="icon">📊</span> Reportes
+          </a>
+        </li>
+        <li routerLinkActive="active" (click)="setActive('settings')">
+          <a routerLink="/settings">
+            <span class="icon">⚙️</span> Configuración
+          </a>
+        </li>
+      </ul>
+    </nav>
+    <!-- El botón de cerrar sesión ya no va aquí, se movió al toolbar -->
+  </aside>
+
+  <!-- Contenido principal con toolbar superior -->
+  <div class="main-area">
+    <!-- Toolbar superior -->
+    <header class="toolbar">
+      <div class="toolbar-title">
+        <h1>{{ currentTitle }}</h1>
+      </div>
+      <div class="toolbar-actions">
+        <button class="notifications-btn" title="Notificaciones">
+          <span class="bell-icon">🔔</span>
+          <span class="badge">3</span>
+        </button>
+        <div class="user-menu" (click)="toggleUserMenu()">
+          <div class="user-info">
+            <span class="user-avatar">👤</span>
+            <div class="user-details">
+              <span class="user-name">{{ userName }}</span>
+              <span class="user-role">{{ userRole }}</span>
+            </div>
+            <span class="dropdown-arrow">▼</span>
+          </div>
+          <div class="dropdown-menu" *ngIf="showUserMenu">
+            <a (click)="logout()">Cerrar sesión</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Contenido dinámico de las páginas -->
+    <main class="main-content">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>

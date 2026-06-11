@@ -1,0 +1,55 @@
+<div class="sales-container">
+  <div class="card">
+    <div class="card-header">
+      <h2>Venta de Servicios</h2>
+      <p>Listado de ventas registradas (paginado). Seleccione una venta para cargar su audio.</p>
+    </div>
+    <div class="card-body">
+      <div class="table-responsive">
+        <table class="sales-table">
+          <thead>
+            <tr>
+              <th>ID de Venta</th>
+              <th>Documento del cliente</th>
+              <th>Nombre del cliente</th>
+              <th>Código de servicio</th>
+              <th>Fecha de Venta</th>
+              <th>Tipo de Servicio</th>
+              <th>Plan Comercial</th>
+              <th>Estado de audio</th>
+              <th>Acción</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let sale of sales">
+              <td>{{ sale.id }}</td>
+              <td>{{ sale.documentId }}</td>
+              <td>{{ sale.customerName }}</td>
+              <td>{{ sale.serviceCode }}</td>
+              <td>{{ sale.saleDate | date:'dd/MM/yyyy HH:mm' }}</td>
+              <td>{{ sale.serviceType }}</td>
+              <td>{{ sale.commercialPlan }}</td>
+              <td>
+                <span class="status-badge" [class.status-pending]="sale.audioStatus === 'Pendiente'" 
+                      [class.status-loaded]="sale.audioStatus === 'Cargado'">
+                  {{ sale.audioStatus }}
+                </span>
+              </td>
+              <td>
+                <button class="btn-action" (click)="goToLoadAudio(sale.id)" [disabled]="sale.audioStatus === 'Cargado'">
+                  {{ sale.audioStatus === 'Pendiente' ? 'Cargar Audio' : 'Audio Cargado' }}
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <!-- Paginación -->
+      <div class="pagination">
+        <button (click)="changePage(currentPage - 1)" [disabled]="currentPage === 1">Anterior</button>
+        <span>Página {{ currentPage }} de {{ totalPages }}</span>
+        <button (click)="changePage(currentPage + 1)" [disabled]="currentPage === totalPages">Siguiente</button>
+      </div>
+    </div>
+  </div>
+</div>
